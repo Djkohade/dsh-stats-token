@@ -1,6 +1,7 @@
 <img width="592" height="763" alt="image" src="https://github.com/user-attachments/assets/ce6be7a3-1d5b-4050-b1cf-e0b48af24a62" />
 
-<img width="583" height="722" alt="image" src="https://github.com/user-attachments/assets/28edbf7f-93e6-4e21-94b6-896d9caae1b8" />
+
+<img width="583" height="689" alt="image" src="https://github.com/user-attachments/assets/c2e7a55b-67a5-44d8-8f10-6ca7801c7482" />
 
 # Stats Token
 
