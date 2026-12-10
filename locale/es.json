@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Stats Token",
+    "description": "Uso de tokens en todos los chats: por día, mes y todo el tiempo, con días seleccionables y gráficos.",
+    "detail": "docs/DETAIL.md"
+  }
+}

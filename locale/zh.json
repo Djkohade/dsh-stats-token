@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Stats Token",
+    "description": "所有聊天的令牌用量：按天、按月、全部时间，可选择日期并带有图表。",
+    "detail": "docs/DETAIL.md"
+  }
+}

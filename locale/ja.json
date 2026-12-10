@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Stats Token",
+    "description": "すべてのチャットのトークン使用量：日別、月別、全体、日付選択とグラフ付き。",
+    "detail": "docs/DETAIL.md"
+  }
+}

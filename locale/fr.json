@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Stats Token",
+    "description": "Utilisation de jetons dans tous les chats : par jour, mois et ensemble, avec jours sélectionnables et graphiques.",
+    "detail": "docs/DETAIL.md"
+  }
+}
