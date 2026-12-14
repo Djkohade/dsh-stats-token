@@ -57,7 +57,10 @@ function dayKey(time) {
 }
 
 /**
- * Aggregate every stored + live session's assistant usage into per-day buckets.
+ * Aggregate every stored session's assistant usage into per-day buckets.
+ * Durable storage is the single source of truth (it covers live and closed
+ * sessions); the live in-memory store is used only as a fallback when durable
+ * storage is unavailable, never in addition to it, so nothing is double counted.
  * @returns a JSON-ready object: `{ days, models, sessionCount }`.
  */
 async function collectStats(ctx) {
@@ -115,6 +118,11 @@ async function collectStats(ctx) {
     for (const event of events) foldEvent(event, id)
   }
 
+  // Durable storage is the single authoritative source: it already contains
+  // every session (closed ones and those still live in memory, because live
+  // events stream into persistence via `session/event`/`session/flush`).
+  // Reading the live in-memory store (`ctx.sessions`) on top of it would count
+  // each live session's events twice and double its token usage.
   const persistence = ctx.get('sessionPersistence')
   if (persistence) {
     try {
@@ -131,16 +139,15 @@ async function collectStats(ctx) {
         }
       }))
     } catch {
-      // Persistence is optional; fall through to live sessions only.
-    }
-  }
-
-  const store = ctx.get('sessions')
-  if (store && typeof store.list === 'function') {
-    try {
-      for (const session of store.list()) foldSession(session)
-    } catch {
-      // Ignore a live-session error.
+      // Fall back to the live store below only when durable storage fails.
+      const store = ctx.get('sessions')
+      if (store && typeof store.list === 'function') {
+        try {
+          for (const session of store.list()) foldSession(session)
+        } catch {
+          // Ignore a live-session error.
+        }
+      }
     }
   }
 

@@ -544,11 +544,11 @@ window.__ModuleLoader__.load({
             ? h('div', { className: 'ts-empty' }, t('emptyIntro'))
             : (!range && !selected) && h('table', { className: 'ts-table' },
                 h('thead', null, h('tr', null,
-                  h('th', null, t('colDate')),
+                  h('th', null, t('colTotal')),
                   h('th', null, t('colInput')),
                   h('th', null, t('colOutput')),
-                  h('th', null, t('colTotal')),
                   h('th', null, t('colMessages')),
+                  h('th', null, t('colDate')),
                 )),
                 h('tbody', null, shown.map((r) =>
                   h('tr', {
@@ -556,11 +556,11 @@ window.__ModuleLoader__.load({
                     className: 'ts-row' + (r.date === selected ? ' ts-selected' : ''),
                     onClick: () => setSelected(r.date === selected ? null : r.date),
                   },
-                    h('td', null, r.date),
+                    h('td', null, fmtNum(r.total)),
                     h('td', null, fmtNum(r.input)),
                     h('td', null, fmtNum(r.output)),
-                    h('td', null, fmtNum(r.total)),
                     h('td', null, r.messages),
+                    h('td', null, r.date),
                   ),
                 )),
               ),
